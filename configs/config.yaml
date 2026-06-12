@@ -1,0 +1,62 @@
+# Project Configuration File
+
+# Dataset settings
+dataset:
+  image_dir: "dataset/images"
+  mask_dir: "dataset/masks"
+  img_size: [512, 512]       # [height, width] to resize high-resolution images
+  val_split: 0.15
+  test_split: 0.15
+  seed: 42
+
+# DataLoader settings
+dataloader:
+  batch_size: 4
+  num_workers: 2
+  pin_memory: true
+
+# Model settings
+model:
+  architecture: "attention_unet"  # Options: "attention_unet", "unet_plusplus"
+  encoder_name: "efficientnet-b0"  # Pretrained EfficientNet encoder
+  encoder_weights: "imagenet"      # ImageNet weights
+  num_classes: 24
+  deep_supervision: true
+
+# Training settings
+training:
+  epochs: 15
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  mixed_precision: true           # Enabled for GPU, falls back for CPU
+  gradient_clipping: 1.0
+  early_stopping_patience: 5
+  loss:
+    ce_weight: 0.5
+    dice_weight: 0.5
+
+# Paths and Outputs
+outputs:
+  checkpoint_dir: "outputs/checkpoints"
+  log_dir: "outputs/logs"
+  prediction_dir: "outputs/predictions"
+  wandb:
+    enabled: false
+    project: "drone-safe-landing"
+
+# Drone Safe Landing Zone Parameters
+landing_zone:
+  # Class names considered safe for emergency landing
+  safe_classes:
+    - "paved-area"
+    - "grass"
+  # Obstacles that carry critical penalties (severe crash risk)
+  critical_obstacles:
+    - "person"
+    - "dog"
+    - "car"
+    - "bicycle"
+    - "water"
+    - "pool"
+  min_radius_px: 30               # Minimum safe radius in pixels (at img_size resolution)
+  obstacle_penalty_weight: 5.0    # Weight multiplier for obstacles close to landing zone

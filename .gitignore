@@ -1,0 +1,22 @@
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE configurations
+.vscode/
+.idea/
+
+# Dataset files and links
+semantic_drone_dataset/
+dataset/
+
+# Outputs and Checkpoints
+outputs/
+*.log
+*.pth
+*.onnx
+*.engine
+*.csv
+*.png
+experiments/

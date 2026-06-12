@@ -1,0 +1,22 @@
+# Core Deep Learning
+# torch and torchvision will be loaded from the system if already present,
+# but we list torchvision here to ensure it gets installed/updated.
+torchvision
+timm
+segmentation-models-pytorch
+
+# Data Processing & Augmentations
+albumentations>=1.3.0
+opencv-python>=4.7.0
+numpy>=1.22.0
+pandas>=1.5.0
+scikit-learn>=1.2.0
+pyyaml>=6.0
+
+# Visualization & Logging
+matplotlib>=3.6.0
+tensorboard>=2.11.0
+
+# Edge AI & Deployment
+onnx>=1.13.0
+onnxruntime>=1.14.0
