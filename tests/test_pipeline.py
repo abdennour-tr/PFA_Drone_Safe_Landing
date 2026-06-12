@@ -49,15 +49,24 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(outputs[0].shape, (1, 24, 256, 256))
 
     def test_unet_plusplus_shape(self):
-        """Verify UNet++ output shape."""
+        """Verify UNet++ output shapes under both train and eval modes."""
         # SMP needs to be importable
         try:
-            model = UNetPlusPlus(num_classes=24, deep_supervision=False)
+            model = UNetPlusPlus(num_classes=24, deep_supervision=True)
             dummy_input = torch.randn(1, 3, 256, 256)
+            
+            # Eval mode -> single output tensor
             model.eval()
             with torch.no_grad():
                 output = model(dummy_input)
             self.assertEqual(output.shape, (1, 24, 256, 256))
+            
+            # Train mode -> list of output tensors for Deep Supervision
+            model.train()
+            outputs = model(dummy_input)
+            self.assertTrue(isinstance(outputs, list))
+            self.assertEqual(len(outputs), 4) # Main + 3 aux outputs
+            self.assertEqual(outputs[0].shape, (1, 24, 256, 256))
         except ImportError:
             self.skipTest("segmentation_models_pytorch not installed yet.")
 

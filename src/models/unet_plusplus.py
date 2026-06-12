@@ -43,6 +43,8 @@ class UNetPlusPlus(nn.Module):
             aux1 = nn.functional.interpolate(aux1, size=logits.shape[2:], mode='bilinear', align_corners=True)
             aux2 = nn.functional.interpolate(logits, scale_factor=0.25, mode='bilinear', align_corners=True)
             aux2 = nn.functional.interpolate(aux2, size=logits.shape[2:], mode='bilinear', align_corners=True)
-            return [logits, aux1, aux2]
+            aux3 = nn.functional.interpolate(logits, scale_factor=0.125, mode='bilinear', align_corners=True)
+            aux3 = nn.functional.interpolate(aux3, size=logits.shape[2:], mode='bilinear', align_corners=True)
+            return [logits, aux1, aux2, aux3]
             
         return logits

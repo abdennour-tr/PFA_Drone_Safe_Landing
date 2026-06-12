@@ -15,6 +15,8 @@ def main():
     config = load_config()
     checkpoint_dir = config["outputs"]["checkpoint_dir"]
     log_dir = config["outputs"]["log_dir"]
+    os.makedirs(checkpoint_dir, exist_ok=True)
+    os.makedirs(log_dir, exist_ok=True)
     
     logger = setup_logger("export_main", os.path.join(log_dir, "export_main.log"))
     logger.info("Initializing Edge-AI optimization & export pipeline...")
